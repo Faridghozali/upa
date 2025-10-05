@@ -23,8 +23,8 @@ Route::get('/', function () {
     return redirect('/id/index.php');
 })->name('home');
 
-Route::post('upload', '\App\Http\Controllers\Admin\DashboardController@upload')->name('upload');
-Route::post('upload/announcement', '\App\Http\Controllers\Admin\DashboardController@uploadAnnouncement')->name('upload');
+Route::post('/upload', [UploadController::class, 'store'])->name('upload');
+Route::post('/upload/announcement', [AnnouncementController::class, 'upload'])->name('upload.announcement');
 
 // admin site
 Route::group(['middleware' => ['auth', 'admin', 'accountIsActive']], function() {
