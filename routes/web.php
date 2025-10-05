@@ -24,7 +24,7 @@ Route::get('/', function () {
 })->name('home');
 
 Route::post('/upload', [UploadController::class, 'store'])->name('upload');
-Route::post('/upload/announcement', [AnnouncementController::class, 'upload'])->name('upload.announcement');
+
 
 // admin site
 Route::group(['middleware' => ['auth', 'admin', 'accountIsActive']], function() {
